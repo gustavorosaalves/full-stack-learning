@@ -6,7 +6,7 @@ import "./App.css";
 function App() {
   const [products, setProducts] = useState([]);
 
-  const { data: items } = useFetch(url);
+  const { data: items, httpConfig } = useFetch(url);
 
   useEffect(() => {
     async function getData() {
@@ -24,6 +24,8 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    httpConfig(product, "POST");
 
     const product = {
       name,
