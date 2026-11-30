@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
+import { useFetch } from "./hooks/useFetch";
 const url = "http://localhost:3000/product";
 import "./App.css";
 
 function App() {
   const [products, setProducts] = useState([]);
+
+  const { data: items } = useFetch(url);
 
   useEffect(() => {
     async function getData() {
@@ -44,11 +47,12 @@ function App() {
     <div className="App">
       <h1>HTTP em React</h1>
       <ul>
-        {products.map((product) => {
-          <li key={product.id}>
-            {product.name} - R$ {product.price}
-          </li>;
-        })}
+        {items &&
+          items.map((product) => {
+            <li key={product.id}>
+              {product.name} - R$ {product.price}
+            </li>;
+          })}
       </ul>
       <div className="add-product">
         <form onSubmit={handleSubmit}>
