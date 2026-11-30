@@ -6,7 +6,7 @@ import "./App.css";
 function App() {
   const [products, setProducts] = useState([]);
 
-  const { data: items, httpConfig } = useFetch(url);
+  const { data: items, httpConfig, loading } = useFetch(url);
 
   useEffect(() => {
     async function getData() {
@@ -48,6 +48,7 @@ function App() {
   return (
     <div className="App">
       <h1>HTTP em React</h1>
+      {loading && <p>Carregando...</p>}
       <ul>
         {items &&
           items.map((product) => {
