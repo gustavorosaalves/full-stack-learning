@@ -1,13 +1,18 @@
-.form-control {
+.review-form .score-container {
+  display: flex;
   flex-direction: row;
   gap: 2rem;
   justify-content: center;
+  align-items: flex-start;
 }
 
 .score-container {
-  font-size: 1.6rem;
   cursor: pointer;
   transition: 0.3s;
+}
+
+.score-container svg {
+  font-size: 3.5rem;
 }
 
 .score-container svg:hover {
