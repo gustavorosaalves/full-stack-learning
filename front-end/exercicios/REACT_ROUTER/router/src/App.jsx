@@ -1,12 +1,12 @@
 import "./App.css";
-import { OutLet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <div className="App">
       <Navbar />
-      <OutLet />
+      <Outlet />
       <p>Footer</p>
     </div>
   );
