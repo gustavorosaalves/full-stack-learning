@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import Contact from "./routes/Contact.jsx";
 import ErrorPage from "./routes/ErrorPage.jsx";
+import Home from "./routes/Home.jsx";
 
 import { createBrowserRouter, RounterProvider, Route } from "react-router-dom";
 
@@ -12,10 +13,16 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     errorElement: <ErrorPage />,
-  },
-  {
-    path: "contact",
-    element: <Contact />,
+    children: [
+      {
+        path: "/",
+        element: <Home />,
+      },
+      {
+        path: "contact",
+        element: <Contact />,
+      },
+    ],
   },
 ]);
 
