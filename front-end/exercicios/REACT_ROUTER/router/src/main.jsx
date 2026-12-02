@@ -6,6 +6,7 @@ import Contact from "./routes/Contact.jsx";
 import ErrorPage from "./routes/ErrorPage.jsx";
 import Home from "./routes/Home.jsx";
 import { Product } from "./routes/Product.jsx";
+import Info from "./routes/Info.jsx";
 
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
@@ -26,6 +27,10 @@ const router = createBrowserRouter([
       {
         path: "products/:id",
         element: <Product />,
+      },
+      {
+        path: "products/:id/info",
+        element: <Info />,
       },
     ],
   },

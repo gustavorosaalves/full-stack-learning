@@ -1,5 +1,5 @@
 import { useFetch } from "../hooks/useFetch";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 export const Product = () => {
   const { id } = useParams();
@@ -16,6 +16,7 @@ export const Product = () => {
       <div>
         <h1>{product.name}</h1>
         <p>R${product.price}</p>
+        <Link to={`/products/${product.id}/info`}>Mais informações</Link>
       </div>
     </div>
   );
