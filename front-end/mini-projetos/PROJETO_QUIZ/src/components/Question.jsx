@@ -3,10 +3,17 @@ import { QuizContext } from "../context/quiz";
 
 const Question = () => {
     const [quizState, dispatch] = useContext(QuizContext);
-    console.log(quizState)
+    const currentQuestion = quizState.questions[quizState.currentQuestion]
 
     return (
-        <div>Question</div>
+        <div id="question" >
+            <p>Pergunta de {quizState.currentQuestion + 1} a {quizState.questions.length}</p>
+            <h2>{currentQuestion.question}</h2>
+            <div id="options-container">
+                <p>Opções</p>
+            </div>
+            <button>Continuar</button>
+        </div >
     )
 }
 
